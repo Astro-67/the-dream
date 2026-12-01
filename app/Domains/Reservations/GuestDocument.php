@@ -20,6 +20,7 @@ final class GuestDocument
             'issuedOn' => now($property->timezone)->toDateString(),
             'reservation' => [...$reservation->stay(), ...$reservation->only(['adults', 'children', 'status', 'meal_plan'])],
             'property' => $property->only(['name', 'address_line', 'city', 'phone', 'email']),
+            'branding' => ['logo_url' => $property->branding()['logo_url']],
             'totals' => $totals,
         ];
     }

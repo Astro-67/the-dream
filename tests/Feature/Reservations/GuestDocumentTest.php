@@ -5,11 +5,33 @@ use App\Domains\Billing\Actions\RecordPayment;
 use App\Domains\Billing\Models\Folio;
 use App\Domains\Reservations\Actions\CreateReservation;
 use App\Domains\Tenancy\Enums\OrganizationRole;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\Support\BookingForm;
 
 beforeEach(function () {
     config(['inertia.ssr.enabled' => false]);
+});
+
+test('guest documents embed the property logo and tolerate a missing logo', function () {
+    Storage::fake('local');
+    $t = twoTenants();
+    $logo = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aGZkAAAAASUVORK5CYII=');
+    Storage::disk('local')->put('property-logos/guest-document.png', $logo);
+    $reservation = inTenant($t->a->property, function () use ($t) {
+        $t->a->property->forceFill(['logo_path' => 'property-logos/guest-document.png'])->save();
+        $reservation = app(CreateReservation::class)->handle($t->a->owner, BookingForm::details($t->a->owner));
+        app(RecordPayment::class)->handle($t->a->owner, Folio::query()->sole(), ['method' => 'bank_transfer', 'amount' => 5000, 'currency' => 'USD']);
+
+        return $reservation;
+    });
+    $this->actingAs($t->a->owner)->withSession(['tenancy.organization_id' => $t->a->organization->id, 'tenancy.property_id' => $t->a->property->id]);
+    foreach (['reservations.guest-document', 'reservations.payment-certificate'] as $route) {
+        $this->get(route($route, $reservation))->assertOk()->assertInertia(fn (Assert $page) => $page
+            ->where('branding.logo_url', 'data:image/png;base64,'.base64_encode($logo)));
+    }
+    Storage::disk('local')->delete('property-logos/guest-document.png');
+    $this->get(route('reservations.guest-document', $reservation))->assertOk()->assertInertia(fn (Assert $page) => $page->where('branding.logo_url', null));
 });
 
 test('guest reservation documents exclude staff notes and unpaid reservations cannot issue certificates', function () {

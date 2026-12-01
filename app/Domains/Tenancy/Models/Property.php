@@ -157,7 +157,7 @@ class Property extends Model
     }
 
     /**
-     * The branding its fiscal check-out report shows. The logo is inlined as a data URI, so it is
+     * The branding its guest documents and fiscal check-out report show. The logo is inlined as a data URI, so it is
      * only ever delivered inside a page the viewer is already authorized to open.
      *
      * @return array{logo_url: string|null, accent_colour: string|null}

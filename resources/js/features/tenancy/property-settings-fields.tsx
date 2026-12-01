@@ -698,7 +698,9 @@ export function BrandingFields({
                     Branding
                 </h2>
                 <p className="text-sm text-muted-foreground">
-                    Shown on this property&apos;s fiscal check-out reports.
+                    The logo appears on reservation documents, payment
+                    certificates and fiscal check-out reports. The accent colour
+                    applies to fiscal check-out reports.
                 </p>
             </div>
             <Form
