@@ -69,7 +69,7 @@ import {
     type Amendment,
     type AmendmentOptions,
 } from '@/features/reservations/amendment-form';
-import { groupStatement, index, show } from '@/routes/reservations';
+import { groupStatement, guestDocument, paymentCertificate, index, show } from '@/routes/reservations';
 import { show as showGuest } from '@/routes/guests';
 import { formatMoney } from '@/lib/utils';
 import { RoomMoveForm, type MoveRoom } from '@/features/front-desk/room-move-form';
@@ -315,6 +315,18 @@ export default function Show({
                         <span className="mr-1 text-xs font-semibold tracking-[0.08em] text-muted-foreground uppercase">
                             Reservation actions
                         </span>
+                        <Button variant="outline" asChild>
+                            <Link href={guestDocument(reservation.reservation_number)}>
+                                Reservation document
+                            </Link>
+                        </Button>
+                        {totals.some((total) => total.net_payments > 0) && (
+                            <Button variant="outline" asChild>
+                                <Link href={paymentCertificate(reservation.reservation_number)}>
+                                    Payment certificate
+                                </Link>
+                            </Button>
+                        )}
                         <Button variant="outline" asChild>
                             <Link
                                 href={`/reservations/${encodeURIComponent(reservation.reservation_number)}/guests`}
