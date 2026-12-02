@@ -15,6 +15,16 @@ use Tests\Support\Isolation\RouteCoverage;
 use Tests\Support\TwoTenants;
 
 return [
+    'reservations.guest-document' => RouteCoverage::attempt(function (TwoTenants $t) {
+        $reservation = inTenant($t->b->property, fn () => app(CreateReservation::class)->handle($t->b->owner, BookingForm::details($t->b->owner)));
+
+        return $this->actingAs($t->a->owner)->get(route('reservations.guest-document', $reservation))->assertNotFound();
+    }),
+    'reservations.payment-certificate' => RouteCoverage::attempt(function (TwoTenants $t) {
+        $reservation = inTenant($t->b->property, fn () => app(CreateReservation::class)->handle($t->b->owner, BookingForm::details($t->b->owner)));
+
+        return $this->actingAs($t->a->owner)->get(route('reservations.payment-certificate', $reservation))->assertNotFound();
+    }),
     'reservations.amend-preview' => RouteCoverage::attempt(function (TwoTenants $t) {
         [$reservation, $details] = inTenant($t->b->property, function () use ($t) {
             $details = BookingForm::details($t->b->owner);

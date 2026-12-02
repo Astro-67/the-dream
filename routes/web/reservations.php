@@ -10,6 +10,7 @@ use App\Http\Controllers\Web\FrontDesk\RoomMoveController;
 use App\Http\Controllers\Web\Reservations\AmendReservationController;
 use App\Http\Controllers\Web\Reservations\AvailabilityController;
 use App\Http\Controllers\Web\Reservations\CancelReservationController;
+use App\Http\Controllers\Web\Reservations\GuestDocumentController;
 use App\Http\Controllers\Web\Reservations\PayingInstitutionController;
 use App\Http\Controllers\Web\Reservations\ReservationController;
 use App\Http\Controllers\Web\Reservations\ReservationListController;
@@ -36,6 +37,8 @@ Route::middleware(['auth', 'verified', 'tenant'])->group(function () {
     Route::post('reservations/{reservation:reservation_number}/extend', ExtendStayController::class)->middleware('property.intent')->name('reservations.extend');
     Route::post('reservations/{reservation:reservation_number}/depart-early', DepartEarlyController::class)->middleware('property.intent')->name('reservations.depart-early');
     Route::get('reservations/{reservation:reservation_number}/statement', [ReservationController::class, 'statement'])->name('reservations.statement');
+    Route::get('reservations/{reservation:reservation_number}/guest-document', [GuestDocumentController::class, 'reservation'])->name('reservations.guest-document');
+    Route::get('reservations/{reservation:reservation_number}/payment-certificate', [GuestDocumentController::class, 'certificate'])->name('reservations.payment-certificate');
     Route::get('reservations/{reservation:reservation_number}/group-statement', [ReservationController::class, 'groupStatement'])->name('reservations.group-statement');
     Route::get('reservations/{reservation:reservation_number}', [ReservationController::class, 'show'])->name('reservations.show');
 });
