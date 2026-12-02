@@ -1,5 +1,5 @@
-import { Head, Link } from '@inertiajs/react';
-import { ArrowLeft, Printer } from 'lucide-react';
+import { Head } from '@inertiajs/react';
+import { Printer } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Identifier } from '@/components/ui/identifier';
 import {
@@ -158,22 +158,14 @@ export default function GuestDocument({
                 `}</style>
             </Head>
             <div className="min-w-0 space-y-5 p-4 md:p-6 print:space-y-0 print:p-0">
-                <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
-                    <Button variant="ghost" asChild>
-                        <Link href={show(reservation.reservation_number)}>
-                            <ArrowLeft aria-hidden="true" />
-                            Back to reservation
-                        </Link>
+                <div className="flex flex-wrap items-center justify-end gap-3 print:hidden">
+                    <span className="text-xs text-muted-foreground">
+                        A4 document
+                    </span>
+                    <Button onClick={() => window.print()}>
+                        <Printer aria-hidden="true" />
+                        Print / Save as PDF
                     </Button>
-                    <div className="flex flex-wrap items-center gap-3">
-                        <span className="text-xs text-muted-foreground">
-                            A4 document
-                        </span>
-                        <Button onClick={() => window.print()}>
-                            <Printer aria-hidden="true" />
-                            Print / Save as PDF
-                        </Button>
-                    </div>
                 </div>
                 <article
                     aria-label={title}

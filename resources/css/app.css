@@ -551,6 +551,7 @@ html:has(.operational-ui) {
 }
 
 @media print {
+    html:has(.receipt-print),
     body:has(.receipt-print),
     body:has(.receipt-print) * {
         color: #000 !important;
